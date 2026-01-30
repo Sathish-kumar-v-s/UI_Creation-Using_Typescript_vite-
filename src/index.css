@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: #1c222c;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 28 20% 16%; /* #1c222c in HSL */
+    --foreground: 210 40% 98%;
+    --card: 28 20% 16%; /* #1c222c */
+    --card-foreground: 210 40% 98%;
+    --popover: 28 20% 16%; /* #1c222c */
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Optimized: Only apply transitions to elements that need them */
+  div, section, header, aside, main, article, nav, footer, button, a, input, select, textarea {
+    transition-property: background-color, background, color, border-color, border, box-shadow, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+  }
+  
+  /* Exclude transitions for SVG graphics and elements that shouldn't transition */
+  svg,
+  svg *,
+  path,
+  circle,
+  rect,
+  line,
+  polyline,
+  polygon,
+  g,
+  defs,
+  clipPath,
+  mask {
+    transition: none !important;
+  }
+  
+  /* Ensure animations and transforms still work */
+  [class*="animate-"],
+  [style*="transform"],
+  [style*="animation"] {
+    transition-property: background-color, background, color, border-color, border, box-shadow, opacity;
+  }
+  
+  /* Remove focus outlines from all buttons and clickable elements */
+  button:focus,
+  button:focus-visible,
+  button:active,
+  [role="button"]:focus,
+  [role="button"]:focus-visible,
+  [role="button"]:active,
+  a:focus,
+  a:focus-visible,
+  a:active,
+  input:focus,
+  input:focus-visible,
+  select:focus,
+  select:focus-visible,
+  textarea:focus,
+  textarea:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: inherit !important;
+  }
+  
+  /* Remove focus ring from Radix UI components */
+  [data-radix-focus-guard]:focus,
+  [data-radix-focus-guard]:focus-visible,
+  [data-radix-trigger]:focus,
+  [data-radix-trigger]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Remove outline from all interactive elements on click */
+  *:focus {
+    outline: none !important;
+  }
+  
+  /* Only show outline for keyboard navigation (accessibility) */
+  *:focus-visible {
+    outline: none !important;
+  }
+}
+
